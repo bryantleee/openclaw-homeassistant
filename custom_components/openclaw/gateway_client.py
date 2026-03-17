@@ -229,18 +229,14 @@ class OpenClawGatewayClient:
 
         # Send agent request
         try:
-            options: dict[str, Any] = {}
-            if self._model:
-                options["model"] = self._model
-            if self._thinking:
-                options["thinking"] = self._thinking
             response = await self._gateway.send_request(
                 method="agent",
                 params={
                     "message": message,
                     "sessionKey": self._session_key,
                     "idempotencyKey": idempotency_key,
-                    **({"options": options} if options else {}),
+                    **({"model": self._model} if self._model else {}),
+                    **({"thinking": self._thinking} if self._thinking else {}),
                 },
                 timeout=10.0,  # Initial ack should be quick
             )
@@ -329,18 +325,14 @@ class OpenClawGatewayClient:
         _LOGGER.debug("Streaming agent request with key: %s", idempotency_key)
 
         try:
-            options: dict[str, Any] = {}
-            if self._model:
-                options["model"] = self._model
-            if self._thinking:
-                options["thinking"] = self._thinking
             response = await self._gateway.send_request(
                 method="agent",
                 params={
                     "message": message,
                     "sessionKey": self._session_key,
                     "idempotencyKey": idempotency_key,
-                    **({"options": options} if options else {}),
+                    **({"model": self._model} if self._model else {}),
+                    **({"thinking": self._thinking} if self._thinking else {}),
                 },
                 timeout=10.0,
             )
